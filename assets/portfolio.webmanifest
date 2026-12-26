@@ -1,0 +1,22 @@
+{
+  "name": "Liam Worthington-Eyre",
+  "short_name": "Liam W-E",
+  "icons": [
+    {
+      "src": "portfolio-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "portfolio-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#101c23",
+  "background_color": "#101c23",
+  "display": "browser",
+  "start_url": "../"
+}
