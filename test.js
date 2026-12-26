@@ -6,3 +6,6 @@ for(let s of links)a.ok(h.includes('href="https://github.com/liamwjeyre/'+s+'"')
 for(let s of ['projects','experience','approach','top','main'])a.ok(h.includes('id="'+s+'"'));
 a.ok(h.includes('href="resume.html"'));a.ok(r.includes('window.print()'));a.ok(h.includes('final results pending'));a.ok(r.includes('final results pending'));a.ok(h.includes('fictional or synthetic data'));a.ok(r.includes('private contact details'));
 console.log('PASS: eight distinct live and source link pairs, navigation anchors, public summary and qualification status.');
+const caseLinks=[...h.matchAll(/href="https:\/\/liamwjeyre\.github\.io\/([^"\/]+)\/case-study\.html"[^>]*>Read case study/g)].map(x=>x[1]);
+a.equal(caseLinks.length,8);a.deepEqual([...caseLinks].sort(),[...links].sort());
+console.log('PASS: each project has a unique direct case-study link.');

@@ -11,3 +11,16 @@ The public career summary is intentionally not a complete CV and contains no pri
 - `test.js`: consistency check for project links, unique projects and key navigation targets.
 
 Open index.html locally or deploy from the root of the default GitHub Pages branch.
+
+## Personal project case studies
+
+Each case study describes the identified business problem, relevant career experience, design rationale, proposed implementation, success measures and the limitations of fictional demonstration results.
+
+- [Support Intelligence Lab](https://liamwjeyre.github.io/support-intelligence-lab/case-study.html)
+- [Support Automation Lab](https://liamwjeyre.github.io/support-automation-lab/case-study.html)
+- [Enterprise AI Transformation Command Centre](https://liamwjeyre.github.io/ai-transformation-command-centre/case-study.html)
+- [AI Governance & Risk Lab](https://liamwjeyre.github.io/ai-governance-risk-lab/case-study.html)
+- [Talent & Performance Intelligence Lab](https://liamwjeyre.github.io/talent-development-lab/case-study.html)
+- [Enterprise AI Knowledge Assistant](https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/case-study.html)
+- [Clinical Cloud Resilience Lab](https://liamwjeyre.github.io/clinical-cloud-resilience-lab/case-study.html)
+- [AI Transformation Business Case](https://liamwjeyre.github.io/ai-transformation-business-case/case-study.html)
