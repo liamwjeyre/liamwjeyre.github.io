@@ -12,6 +12,14 @@ The public career summary is intentionally not a complete CV and contains no pri
 
 Open index.html locally or deploy from the root of the default GitHub Pages branch.
 
+## Flagship enterprise transformation playbook
+
+[**Read the Enterprise AI Transformation Playbook**](https://liamwjeyre.github.io/ai-transformation-playbook.html). An independent strategy sample linking eight demos to a 30/60/90-day roadmap, governance decision gates, change enablement, value modelling and measurable scale criteria. Proposed thresholds and scenario values are explicitly illustrative; the career section distinguishes previously reported personal experience from hypothetical outcomes. The page includes a client-side value calculator, transparent formulas, and print styling for saving a PDF.
+
+- `ai-transformation-playbook.html`: standalone portfolio strategy page.
+- `assets/playbook.css`, `assets/playbook.js`, `assets/playbook-system.svg` and `assets/playbook-og.png`: layout, calculator, original diagram and social graphic.
+- `playbook-test.js`: scenario arithmetic, project references and public-page contract tests.
+
 ## Personal project case studies
 
 Each case study describes the identified business problem, relevant career experience, design rationale, proposed implementation, success measures and the limitations of fictional demonstration results.
