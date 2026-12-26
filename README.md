@@ -24,3 +24,7 @@ Each case study describes the identified business problem, relevant career exper
 - [Enterprise AI Knowledge Assistant](https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/case-study.html)
 - [Clinical Cloud Resilience Lab](https://liamwjeyre.github.io/clinical-cloud-resilience-lab/case-study.html)
 - [AI Transformation Business Case](https://liamwjeyre.github.io/ai-transformation-business-case/case-study.html)
+
+## Visual system & sharing assets
+
+The front page uses a responsive dark visual system and original non-repeating vector artwork. Each card displays an original, project-specific SVG illustration based on its working project. All illustrations, thumbnails, icons, favicon variants, CSS, JS and social sharing images are hosted in [assets/](assets/). Project images are not AI-generated stock photography or a claim of production deployment.
