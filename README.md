@@ -2,12 +2,13 @@
 
 [**Visit the portfolio website**](https://liamwjeyre.github.io/)
 
-Recruiter-facing website bringing together enterprise operations experience, AI enablement, digital transformation and eight independent interactive prototypes. Content is based on career facts supplied by the portfolio owner. It links to each project's GitHub Pages app and source repository; all project demonstrations use fictional or synthetic data and transparent limitations.
+I lead enterprise support operations at Shopify and build practical AI-enabled tools for specialists and managers. This portfolio connects three examples from my work to eight independent AI-assisted prototypes. Explore the demos, decision rationale and source code; the demos use synthetic data.
 
-The public career summary is intentionally not a complete CV and contains no private contact details, unverified qualifications or salary information. Education status is noted as of December 2026 and should be updated when results and degrees are confirmed. The site uses static HTML, CSS and JavaScript; no tracking scripts, external fonts, form submissions or API credentials.
+The career page and public PDF CV include my professional history and email address, but omit personal phone and home address information. Education status is noted as of December 2026 and should be updated when results and degrees are confirmed. The site uses static HTML, CSS and JavaScript; no tracking scripts, external fonts, form submissions or API credentials.
 
-- `index.html`: responsive portfolio and category filters.
-- `resume.html`: printable public career summary.
+- `index.html`: responsive portfolio with career evidence, featured work and additional projects.
+- `resume.html`: printable career summary.
+- Liam_Worthington_Eyre_Public_CV.pdf: downloadable public CV.
 - `test.js`: consistency check for project links, unique projects and key navigation targets.
 
 Open index.html locally or deploy from the root of the default GitHub Pages branch.
