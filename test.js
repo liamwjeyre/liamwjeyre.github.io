@@ -12,5 +12,5 @@ console.log('PASS: each project has a unique direct case-study link.');
 
 const images=[...h.matchAll(/class="project-shot" src="assets\/([^"]+)-cover\.svg"/g)].map(x=>x[1]);
 a.equal(images.length,8);a.equal(new Set(images).size,8);a.deepEqual([...images].sort(),[...links].sort());
-a.ok(h.includes('href="assets/portfolio.css"'));a.ok(h.includes('property="og:image"'));
+a.ok(h.includes('href="assets/portfolio.css?v=20261226-recruiter"'));a.ok(h.includes('property="og:image"'));
 console.log('PASS: eight individual preview images, external CSS, social metadata and visual system');
