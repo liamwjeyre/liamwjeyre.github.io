@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Enterprise AI Transformation Playbook by Liam Worthington-Eyre">
+<defs><linearGradient id="bg"><stop stop-color="#122a36"/><stop offset="1" stop-color="#244b4b"/></linearGradient></defs><rect width="1200" height="630" fill="url(#bg)"/><rect x="0" width="12" height="630" fill="#dda66c"/>
+<g fill="none" stroke="#a7e7d5" stroke-opacity=".12" stroke-width="2"><circle cx="1120" cy="278" r="225"/><circle cx="1120" cy="278" r="267"/><circle cx="1120" cy="278" r="309"/><circle cx="1120" cy="278" r="351"/></g>
+<g font-family="Arial, Helvetica, sans-serif"><text x="62" y="74" font-size="19" font-weight="700" fill="#a7e7d5" letter-spacing="2">EXECUTIVE STRATEGY · INDEPENDENT PORTFOLIO</text>
+<text x="62" y="170" font-size="55" font-weight="700" fill="#f3faf6">Enterprise AI</text><text x="62" y="237" font-size="55" font-weight="700" fill="#f3faf6">Transformation</text><text x="62" y="304" font-size="64" font-weight="700" fill="#a7e7d5">Playbook.</text>
+<text x="62" y="372" font-size="25" fill="#e2f0e9">A 90-day operating model for responsible AI</text><text x="62" y="406" font-size="25" fill="#e2f0e9">adoption, commercial value and people-led change.</text>
+<g><rect x="787" y="126" width="353" height="93" rx="10" fill="#162f3a" stroke="#8ebfb5"/><text x="812" y="158" font-size="15" font-weight="700" fill="#a7e7d5">DAYS 1–30</text><text x="812" y="191" font-size="28" font-weight="700" fill="#fff">Discover</text>
+<rect x="787" y="235" width="353" height="93" rx="10" fill="#234f4c" stroke="#aedfc9"/><text x="812" y="267" font-size="15" font-weight="700" fill="#b9e6d0">DAYS 31–60</text><text x="812" y="300" font-size="28" font-weight="700" fill="#fff">Prove</text>
+<rect x="787" y="344" width="353" height="93" rx="10" fill="#293d44" stroke="#dda66c"/><text x="812" y="376" font-size="15" font-weight="700" fill="#efc693">DAYS 61–90</text><text x="812" y="409" font-size="28" font-weight="700" fill="#fff">Decide</text></g>
+<path d="M62 481H1138" stroke="#77a69e" stroke-opacity=".7"/><text x="62" y="533" font-size="29" font-weight="700" fill="#e7f2ed">Liam Worthington-Eyre</text><text x="62" y="573" font-size="20" fill="#a7e7d5">Enterprise operations &amp; AI enablement · liamwjeyre.github.io</text>
+</g></svg>
