@@ -14,6 +14,14 @@
 @media(max-width:620px){.featured-projects,.story-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(33px,8vw,46px)}}
 
 .nav .contact:before{display:none}
+/* Genuine screen captures: display the whole dashboard, without artificial tinting. */
+.project-media{aspect-ratio:1348/926;padding:7px;background:var(--tone,#2b4446)}
+.project-media::after{display:none}
+.project-shot{object-fit:contain;object-position:center;filter:none;border-radius:6px;display:block}
+.project:hover .project-shot{filter:none;transform:none}
+.section-intro a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){.project-media{aspect-ratio:1348/926;padding:6px}}
+
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -66,60 +74,61 @@
 <h2>Featured projects</h2>
 <p class="section-intro">Three independent interactive prototypes connecting my support experience to automation, knowledge access and investment decisions. All use fictional or synthetic data.</p>
 <div class="projects featured-projects">
-<article class="project" data-category="technical operations" style="--tone:#b06b4a"><figure class="project-media"><img class="project-shot" src="assets/support-automation-lab-cover.svg" width="960" height="540" loading="lazy" decoding="async" alt="Illustrated project preview: Support Automation Lab"></figure>
+<article class="project" data-category="technical operations" style="--tone:#b06b4a"><figure class="project-media"><img class="project-shot" src="assets/support-automation-lab-screenshot.svg" width="1348" height="926" loading="lazy" decoding="async" alt="Actual screenshot of the live Support Automation Lab prototype with fictional data"></figure>
 <div class="project-content">
 <div class="project-kicker"><img src="assets/support-automation-lab-favicon.svg" alt="" width="26" height="26">Workflow automation</div>
 <h3>Support Automation Lab</h3>
 <p>Model policy-based classification, evidence-grounded drafts, incident escalation and human review.</p>
 <div class="detail"><b>Explore</b>n8n workflow reference · review gates · pilot economics · optional local Claude integration</div>
 <div class="actions"><a class="button" href="https://liamwjeyre.github.io/support-automation-lab/">Explore live demo</a><a class="button case-study" href="https://liamwjeyre.github.io/support-automation-lab/case-study.html">Read case study</a><a class="button outline" href="https://github.com/liamwjeyre/support-automation-lab">Source &amp; tests</a></div></div></article>
-<article class="project" data-category="technical" style="--tone:#7866b3"><figure class="project-media"><img class="project-shot" src="assets/enterprise-ai-knowledge-assistant-cover.svg" width="960" height="540" loading="lazy" decoding="async" alt="Illustrated project preview: Enterprise AI Knowledge Assistant"></figure>
+<article class="project" data-category="technical" style="--tone:#7866b3"><figure class="project-media"><img class="project-shot" src="assets/enterprise-ai-knowledge-assistant-screenshot.svg" width="1348" height="926" loading="lazy" decoding="async" alt="Actual screenshot of the live Enterprise AI Knowledge Assistant prototype with fictional data"></figure>
 <div class="project-content">
 <div class="project-kicker"><img src="assets/enterprise-ai-knowledge-assistant-favicon.svg" alt="" width="26" height="26">Knowledge and retrieval</div>
 <h3>Enterprise AI Knowledge Assistant</h3>
 <p>Retrieve approved evidence with lexical BM25 ranking, passage citations, abstention and document lifecycle awareness.</p>
 <div class="detail"><b>Explore</b>Knowledge search · evidence inspection · retrieval evaluation · optional local Claude candidate generation</div>
 <div class="actions"><a class="button" href="https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/">Explore live demo</a><a class="button case-study" href="https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/case-study.html">Read case study</a><a class="button outline" href="https://github.com/liamwjeyre/enterprise-ai-knowledge-assistant">Source &amp; tests</a></div></div></article>
-<article class="project" data-category="strategy" style="--tone:#927446"><figure class="project-media"><img class="project-shot" src="assets/ai-transformation-business-case-cover.svg" width="960" height="540" loading="lazy" decoding="async" alt="Illustrated project preview: AI Transformation Business Case"></figure>
+<article class="project" data-category="strategy" style="--tone:#927446"><figure class="project-media"><img class="project-shot" src="assets/ai-transformation-business-case-screenshot.svg" width="1348" height="926" loading="lazy" decoding="async" alt="Actual screenshot of the live AI Transformation Business Case prototype with fictional data"></figure>
 <div class="project-content">
 <div class="project-kicker"><img src="assets/ai-transformation-business-case-favicon.svg" alt="" width="26" height="26">Commercial strategy</div>
 <h3>AI Transformation Business Case</h3>
 <p>Compare a three-year portfolio of AI investments, costs, adoption and cash-convertible potential without conflating capacity with savings.</p>
 <div class="detail"><b>Explore</b>Expected, downside and upside scenarios · ROI / NPV · benefit ledger · executive brief</div>
-<div class="actions"><a class="button" href="https://liamwjeyre.github.io/ai-transformation-business-case/">Explore live demo</a><a class="button case-study" href="https://liamwjeyre.github.io/ai-transformation-business-case/case-study.html">Read case study</a><a class="button outline" href="https://github.com/liamwjeyre/ai-transformation-business-case">Source &amp; tests</a></div></div></article></div></section>
+<div class="actions"><a class="button" href="https://liamwjeyre.github.io/ai-transformation-business-case/">Explore live demo</a><a class="button case-study" href="https://liamwjeyre.github.io/ai-transformation-business-case/case-study.html">Read case study</a><a class="button outline" href="https://github.com/liamwjeyre/ai-transformation-business-case">Source &amp; tests</a></div></div></article></div><p class="section-intro" style="margin-top:22px">Want to reproduce the pilots? Follow the <a href="https://github.com/liamwjeyre/support-automation-lab/blob/main/LIVE_PILOT.md">n8n acceptance workflow guide</a> or the <a href="https://github.com/liamwjeyre/enterprise-ai-knowledge-assistant/blob/main/LIVE_PILOT.md">knowledge assistant evidence pilot</a>. Live model requests are optional and require your own authorised API access.</p>
+</section>
 <section class="section" id="more-projects">
 <h2>More projects</h2>
 <p class="section-intro">Explore five further areas of operational improvement, governance and technology.</p>
 <div class="projects">
-<article class="project" data-category="strategy" style="--tone:#6367a0"><figure class="project-media"><img class="project-shot" src="assets/ai-transformation-command-centre-cover.svg" width="960" height="540" loading="lazy" decoding="async" alt="Illustrated project preview: Enterprise AI Transformation Command Centre"></figure>
+<article class="project" data-category="strategy" style="--tone:#6367a0"><figure class="project-media"><img class="project-shot" src="assets/ai-transformation-command-centre-screenshot.svg" width="1348" height="926" loading="lazy" decoding="async" alt="Actual screenshot of the live Enterprise AI Transformation Command Centre prototype with fictional data"></figure>
 <div class="project-content">
 <div class="project-kicker"><img src="assets/ai-transformation-command-centre-favicon.svg" alt="" width="26" height="26">Transformation planning</div>
 <h3>Enterprise AI Transformation Command Centre</h3>
 <p>Prioritise initiatives by business value, organisational readiness, governance gates and a staged adoption roadmap.</p>
 <div class="detail"><b>Explore</b>Portfolio prioritisation · readiness · 90-day roadmap · scenario economics</div>
 <div class="actions"><a class="button" href="https://liamwjeyre.github.io/ai-transformation-command-centre/">Explore live demo</a><a class="button case-study" href="https://liamwjeyre.github.io/ai-transformation-command-centre/case-study.html">Read case study</a><a class="button outline" href="https://github.com/liamwjeyre/ai-transformation-command-centre">Source &amp; tests</a></div></div></article>
-<article class="project" data-category="operations" style="--tone:#387a9b"><figure class="project-media"><img class="project-shot" src="assets/support-intelligence-lab-cover.svg" width="960" height="540" loading="lazy" decoding="async" alt="Illustrated project preview: Support Intelligence Lab"></figure>
+<article class="project" data-category="operations" style="--tone:#387a9b"><figure class="project-media"><img class="project-shot" src="assets/support-intelligence-lab-screenshot.svg" width="1348" height="926" loading="lazy" decoding="async" alt="Actual screenshot of the live Support Intelligence Lab prototype with fictional data"></figure>
 <div class="project-content">
 <div class="project-kicker"><img src="assets/support-intelligence-lab-favicon.svg" alt="" width="26" height="26">Customer operations</div>
 <h3>Support Intelligence Lab</h3>
 <p>Investigate contact demand, self-service coverage and knowledge gaps to identify improvement opportunities.</p>
 <div class="detail"><b>Explore</b>Demand analysis · knowledge retrieval · capacity modelling · pilot design</div>
 <div class="actions"><a class="button" href="https://liamwjeyre.github.io/support-intelligence-lab/">Explore live demo</a><a class="button case-study" href="https://liamwjeyre.github.io/support-intelligence-lab/case-study.html">Read case study</a><a class="button outline" href="https://github.com/liamwjeyre/support-intelligence-lab">Source &amp; tests</a></div></div></article>
-<article class="project" data-category="strategy" style="--tone:#65856e"><figure class="project-media"><img class="project-shot" src="assets/ai-governance-risk-lab-cover.svg" width="960" height="540" loading="lazy" decoding="async" alt="Illustrated project preview: AI Governance &amp; Risk Lab"></figure>
+<article class="project" data-category="strategy" style="--tone:#65856e"><figure class="project-media"><img class="project-shot" src="assets/ai-governance-risk-lab-screenshot.svg" width="1348" height="926" loading="lazy" decoding="async" alt="Actual screenshot of the live AI Governance &amp; Risk Lab prototype with fictional data"></figure>
 <div class="project-content">
 <div class="project-kicker"><img src="assets/ai-governance-risk-lab-favicon.svg" alt="" width="26" height="26">Responsible AI</div>
 <h3>AI Governance &amp; Risk Lab</h3>
 <p>Connect an AI use-case register to risk screening, control evidence, incident exercises and independent review.</p>
 <div class="detail"><b>Explore</b>Risk register · assurance gates · scenario exercises · audit export</div>
 <div class="actions"><a class="button" href="https://liamwjeyre.github.io/ai-governance-risk-lab/">Explore live demo</a><a class="button case-study" href="https://liamwjeyre.github.io/ai-governance-risk-lab/case-study.html">Read case study</a><a class="button outline" href="https://github.com/liamwjeyre/ai-governance-risk-lab">Source &amp; tests</a></div></div></article>
-<article class="project" data-category="operations" style="--tone:#946f84"><figure class="project-media"><img class="project-shot" src="assets/talent-development-lab-cover.svg" width="960" height="540" loading="lazy" decoding="async" alt="Illustrated project preview: Talent &amp; Performance Intelligence Lab"></figure>
+<article class="project" data-category="operations" style="--tone:#946f84"><figure class="project-media"><img class="project-shot" src="assets/talent-development-lab-screenshot.svg" width="1348" height="926" loading="lazy" decoding="async" alt="Actual screenshot of the live Talent &amp; Performance Intelligence Lab prototype with fictional data"></figure>
 <div class="project-content">
 <div class="project-kicker"><img src="assets/talent-development-lab-favicon.svg" alt="" width="26" height="26">People development</div>
 <h3>Talent &amp; Performance Intelligence Lab</h3>
 <p>Human-led coaching workspace linking evidence, shared learning activities and voluntary career exploration.</p>
 <div class="detail"><b>Explore</b>Coaching preparation · evidence ledger · career exploration · no employee scoring or decisions</div>
 <div class="actions"><a class="button" href="https://liamwjeyre.github.io/talent-development-lab/">Explore live demo</a><a class="button case-study" href="https://liamwjeyre.github.io/talent-development-lab/case-study.html">Read case study</a><a class="button outline" href="https://github.com/liamwjeyre/talent-development-lab">Source &amp; tests</a></div></div></article>
-<article class="project" data-category="technical strategy" style="--tone:#168d84"><figure class="project-media"><img class="project-shot" src="assets/clinical-cloud-resilience-lab-cover.svg" width="960" height="540" loading="lazy" decoding="async" alt="Illustrated project preview: Clinical Cloud Resilience Lab"></figure>
+<article class="project" data-category="technical strategy" style="--tone:#168d84"><figure class="project-media"><img class="project-shot" src="assets/clinical-cloud-resilience-lab-screenshot.svg" width="1348" height="926" loading="lazy" decoding="async" alt="Actual screenshot of the live Clinical Cloud Resilience Lab prototype with fictional data"></figure>
 <div class="project-content">
 <div class="project-kicker"><img src="assets/clinical-cloud-resilience-lab-favicon.svg" alt="" width="26" height="26">Cloud architecture</div>
 <h3>Clinical Cloud Resilience Lab</h3>

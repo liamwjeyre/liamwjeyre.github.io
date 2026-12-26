@@ -36,4 +36,4 @@ Each case study describes the identified business problem, relevant career exper
 
 ## Visual system & sharing assets
 
-The front page uses a responsive dark visual system and original non-repeating vector artwork. Each card displays an original, project-specific SVG illustration based on its working project. All illustrations, thumbnails, icons, favicon variants, CSS, JS and social sharing images are hosted in [assets/](assets/). Project images are not AI-generated stock photography or a claim of production deployment.
+The front page uses a responsive dark visual system and original non-repeating vector artwork. Each project card displays a real browser capture of its working GitHub Pages dashboard, embedded as a JPEG in its own external SVG asset. The eight captures use fictional data and do not imply production deployment. Original illustrative covers remain in the repository as archival artwork. All screenshots, icons, favicon variants, CSS, JS and social sharing images are housed in [assets/](assets/).
