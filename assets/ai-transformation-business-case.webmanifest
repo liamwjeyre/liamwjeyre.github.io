@@ -1,0 +1,22 @@
+{
+  "name": "AI Transformation Business Case",
+  "short_name": "AI Transformation Busine",
+  "icons": [
+    {
+      "src": "ai-transformation-business-case-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ai-transformation-business-case-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#102d29",
+  "background_color": "#102d29",
+  "display": "browser",
+  "start_url": "../ai-transformation-business-case/"
+}

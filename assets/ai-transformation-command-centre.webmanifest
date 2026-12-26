@@ -1,0 +1,22 @@
+{
+  "name": "AI Transformation Command Centre",
+  "short_name": "AI Transformation Comman",
+  "icons": [
+    {
+      "src": "ai-transformation-command-centre-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ai-transformation-command-centre-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#253148",
+  "background_color": "#253148",
+  "display": "browser",
+  "start_url": "../ai-transformation-command-centre/"
+}

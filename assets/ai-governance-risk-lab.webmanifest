@@ -1,0 +1,22 @@
+{
+  "name": "AI Governance & Risk Lab",
+  "short_name": "AI Governance & Risk Lab",
+  "icons": [
+    {
+      "src": "ai-governance-risk-lab-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ai-governance-risk-lab-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#30343c",
+  "background_color": "#30343c",
+  "display": "browser",
+  "start_url": "../ai-governance-risk-lab/"
+}

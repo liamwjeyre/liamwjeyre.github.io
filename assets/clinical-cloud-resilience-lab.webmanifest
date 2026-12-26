@@ -1,0 +1,22 @@
+{
+  "name": "Clinical Cloud Resilience Lab",
+  "short_name": "Clinical Cloud Resilienc",
+  "icons": [
+    {
+      "src": "clinical-cloud-resilience-lab-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "clinical-cloud-resilience-lab-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#102d3e",
+  "background_color": "#102d3e",
+  "display": "browser",
+  "start_url": "../clinical-cloud-resilience-lab/"
+}
