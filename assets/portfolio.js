@@ -69,7 +69,13 @@
   }, {passive: true});
   if (menu) {
     menu.addEventListener('click', event => {
-      if (event.target.closest('a')) menu.open = false;
+      const link = event.target.closest('a');
+      if (!link) return;
+      menu.open = false;
+      if (link.hash) requestAnimationFrame(() => {
+        const target = document.getElementById(link.hash.slice(1));
+        if (target) target.focus({preventScroll: true});
+      });
     });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && menu.open) {
