@@ -1,6 +1,165 @@
-
-document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{let f=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));let count=0;document.querySelectorAll('.project').forEach(p=>{p.hidden=f!=='all'&&!p.dataset.category.split(' ').includes(f);if(!p.hidden)count++});document.getElementById('project-count').textContent=count+(count===1?' project':' projects')}));
-
-// Ensure each card remains visually unique even if preview loading fails.
-const fallbackImage = img => { if (img.dataset.fallback && img.getAttribute("src") !== img.dataset.fallback) img.src = img.dataset.fallback; };
-document.querySelectorAll("img[data-fallback]").forEach(img => { img.addEventListener("error", () => fallbackImage(img), {once:true}); if(img.complete && !img.naturalWidth) fallbackImage(img); });
+/* Lightweight progressive enhancement. The full site remains usable without JS. */
+(() => {
+  'use strict';
+  const header = document.querySelector('.site-header');
+  const menu = document.querySelector('.mobile-menu');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sections = ['top', 'stories', 'projects', 'playbook-feature', 'more-projects', 'experience', 'approach', 'contact']
+    .map(id => document.getElementById(id)).filter(Boolean);
+  const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"], .brand[href^="#"]'));
+  const waveGroups = Array.from(document.querySelectorAll('.hero, .cta')).map(el => ({
+    el, layers: Array.from(el.querySelectorAll('.wave'))
+  }));
+  let frame = 0;
+  let actualHeader = header ? header.offsetHeight : 64;
+  let activeSection = '';
+  let lastViewportWidth = window.innerWidth;
+  const syncHeader = () => {
+    actualHeader = header ? header.offsetHeight : 64;
+    document.documentElement.style.setProperty('--actual-header-height', actualHeader + 'px');
+    schedule();
+  };
+  if (header && 'ResizeObserver' in window) {
+    // Update only on a real difference to avoid resize feedback.
+    new ResizeObserver(() => {
+      if (header.offsetHeight !== actualHeader) syncHeader();
+    }).observe(header);
+  }
+  function update() {
+    frame = 0;
+    const mark = actualHeader + Math.min(140, window.innerHeight * .2);
+    let current = 'top';
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= mark) current = section.id;
+    }
+    const contact = document.getElementById('contact');
+    if (contact && contact.getBoundingClientRect().bottom <= window.innerHeight && contact.getBoundingClientRect().bottom > 0) current = 'contact';
+    if (current === 'more-projects') current = 'projects';
+    if (current === 'approach') current = 'experience';
+    if (current !== activeSection) {
+      activeSection = current;
+      navLinks.forEach(link => {
+        if (link.hash === '#' + current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    const scale = window.innerWidth <= 700 ? .33 : 1;
+    for (const group of waveGroups) {
+      const rect = group.el.getBoundingClientRect();
+      if (reduce.matches) {
+        group.layers.forEach(layer => { layer.style.transform = ''; });
+      } else if (rect.bottom > 0 && rect.top < window.innerHeight) {
+        const shift = Math.max(-65, Math.min(65, -rect.top * .075)) * scale;
+        group.layers.forEach((layer, i) => {
+          layer.style.transform = 'translate3d(0,' + (shift * (i === 0 ? .55 : 1.1)).toFixed(2) + 'px,0)';
+        });
+      }
+    }
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', schedule, {passive: true});
+  window.addEventListener('resize', () => {
+    if (window.innerWidth !== lastViewportWidth) {
+      lastViewportWidth = window.innerWidth;
+      if (menu && menu.open && window.innerWidth > 1020) menu.open = false;
+    }
+    syncHeader();
+  }, {passive: true});
+  if (menu) {
+    menu.addEventListener('click', event => {
+      if (event.target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+    document.addEventListener('pointerdown', event => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+  }
+  const metrics = Array.from(document.querySelectorAll('[data-count]'));
+  const figures = new Map(metrics.map(v => [v, v.querySelector('.figure-display').textContent]));
+  const animations = new Set();
+  const metricFrames = new Set();
+  const finishMotion = () => {
+    if (!reduce.matches) { schedule(); return; }
+    animations.forEach(animation => animation.cancel());
+    animations.clear();
+    metricFrames.forEach(id => cancelAnimationFrame(id));
+    metricFrames.clear();
+    figures.forEach((value, el) => { el.querySelector('.figure-display').textContent = value; });
+    schedule();
+  };
+  if (reduce.addEventListener) reduce.addEventListener('change', finishMotion);
+  function countOnce(el) {
+    if (reduce.matches) return;
+    const display = el.querySelector('.figure-display');
+    const final = figures.get(el);
+    const target = Number(el.dataset.count);
+    let start;
+    let token;
+    const tick = time => {
+      metricFrames.delete(token);
+      if (reduce.matches) { display.textContent = final; return; }
+      if (start === undefined) start = time;
+      const progress = Math.min(1, (time - start) / 650);
+      const n = Math.round(target * (1 - Math.pow(1 - progress, 3)));
+      display.textContent = final.replace(/\d+/, String(n));
+      if (progress < 1) {
+        token = requestAnimationFrame(tick);
+        metricFrames.add(token);
+      } else display.textContent = final;
+    };
+    token = requestAnimationFrame(tick);
+    metricFrames.add(token);
+  }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (reduce.matches) continue;
+        if (entry.target.hasAttribute('data-count')) countOnce(entry.target);
+        else if (entry.target.animate) {
+          // Starts from visible content, never hides it pending JavaScript.
+          const animation = entry.target.animate([
+            {opacity: .60, transform: 'translateY(12px)'},
+            {opacity: 1, transform: 'translateY(0)'}
+          ], {duration: 380, easing: 'ease-out'});
+          animations.add(animation);
+          animation.onfinish = () => animations.delete(animation);
+        }
+      }
+    }, {threshold: .10, rootMargin: '0px 0px -24px 0px'});
+    document.querySelectorAll('.section, #playbook-feature, .cta').forEach(el => observer.observe(el));
+    metrics.forEach(el => observer.observe(el));
+  }
+  const copy = document.querySelector('.copy-email');
+  const status = document.querySelector('.copy-status');
+  const emailLink = document.querySelector('.contact-copy a[href^="mailto:"]');
+  if (copy && status && emailLink) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      const email = emailLink.href.slice(7);
+      status.textContent = '';
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(email);
+        status.textContent = 'Copied';
+      } catch {
+        // Keep the address selectable even where clipboard permissions are denied.
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(emailLink);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Email selected. Copy it using your browser.';
+      }
+    });
+  }
+  syncHeader();
+})();
