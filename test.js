@@ -1,6 +1,6 @@
 'use strict';const f=require('node:fs');const a=require('node:assert/strict');const p=require('node:path');
 const h=f.readFileSync(p.join(__dirname,'index.html'),'utf8'),r=f.readFileSync(p.join(__dirname,'resume.html'),'utf8');
-const links=[...h.matchAll(/href="https:\/\/liamwjeyre\.github\.io\/([^"\/]+)\/"[^>]*>Explore live demo/g)].map(x=>x[1]);
+const links=[...h.matchAll(/href="https:\/\/liamwjeyre\.github\.io\/([^"\/]+)\/"[^>]*>View project/g)].map(x=>x[1]);
 a.equal(links.length,8);a.equal(new Set(links).size,8);
 for(let s of links)a.ok(h.includes('href="https://github.com/liamwjeyre/'+s+'"'));
 for(let s of ['projects','experience','approach','top','main'])a.ok(h.includes('id="'+s+'"'));
@@ -16,11 +16,19 @@ a.ok(r.includes('2 to 3 hours saved per person per week'));
 a.ok(h.includes('id="stories"'));
 a.ok(h.includes('id="more-projects"'));
 console.log('PASS: eight distinct live and source link pairs, navigation anchors, public summary and qualification status.');
-const caseLinks=[...h.matchAll(/href="https:\/\/liamwjeyre\.github\.io\/([^"\/]+)\/case-study\.html"[^>]*>Read case study/g)].map(x=>x[1]);
+const caseLinks=[...h.matchAll(/href="https:\/\/liamwjeyre\.github\.io\/([^"\/]+)\/case-study\.html"[^>]*>Case study/g)].map(x=>x[1]);
 a.equal(caseLinks.length,8);a.deepEqual([...caseLinks].sort(),[...links].sort());
 console.log('PASS: each project has a unique direct case-study link.');
 
-const images=[...h.matchAll(/class="project-shot" src="assets\/([^"]+)-screenshot\.svg"/g)].map(x=>x[1]);
+const images=[...h.matchAll(/class="project-shot" src="assets\/([^"]+)-detail\.webp"/g)].map(x=>x[1]);
 a.equal(images.length,8);a.equal(new Set(images).size,8);a.deepEqual([...images].sort(),[...links].sort());
-a.ok(h.includes('href="assets/portfolio.css?v=20261226-recruiter"'));a.ok(h.includes('property="og:image"'));
-console.log('PASS: eight individual live screenshot references, external CSS, social metadata and visual system');
+a.ok(h.includes('href="assets/portfolio.css?v=20261227-ux"'));a.ok(h.includes('property="og:image"'));
+console.log('PASS: eight individual cropped screenshot references, external CSS, social metadata and visual system');
+
+// The redesign must preserve the project URLs and keyboard/no-JS navigation contracts.
+for(const s of ['contact','playbook-feature','career-highlights']) a.ok(h.includes('id="'+s+'"'));
+for(const n of images) a.ok(f.statSync(p.join(__dirname,'assets',n+'-detail.webp')).size>1000);
+a.ok(h.includes('href="#main"')); a.ok(h.includes('I lead support teams and build <em>AI that helps them.</em>'));
+a.ok(h.indexOf('id="projects"')<h.indexOf('id="playbook-feature"')&&h.indexOf('id="playbook-feature"')<h.indexOf('id="more-projects"'));
+a.ok(h.includes('<details class="earlier-experience">')); a.ok(h.includes('role="status"'));
+console.log('PASS: new hero, playbook order, preserved skip link, genuine crop assets, contact and native disclosure.');
