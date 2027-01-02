@@ -4,7 +4,10 @@
   const header = document.querySelector('.site-header');
   const menu = document.querySelector('.mobile-menu');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const sections = ['top', 'stories', 'projects', 'playbook-feature', 'more-projects', 'experience', 'approach', 'contact']
+  const motionButton = document.querySelector('.motion-control');
+  let paused = false;
+  const motionOff = () => paused || reduce.matches;
+  const sections = ['top', 'stories', 'applied-ai', 'projects', 'playbook-feature', 'more-projects', 'experience', 'approach', 'contact']
     .map(id => document.getElementById(id)).filter(Boolean);
   const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"], .brand[href^="#"]'));
   const waveGroups = Array.from(document.querySelectorAll('.hero, .cta')).map(el => ({
@@ -46,7 +49,7 @@
     const scale = window.innerWidth <= 700 ? .33 : 1;
     for (const group of waveGroups) {
       const rect = group.el.getBoundingClientRect();
-      if (reduce.matches) {
+      if (motionOff()) {
         group.layers.forEach(layer => { layer.style.transform = ''; });
       } else if (rect.bottom > 0 && rect.top < window.innerHeight) {
         const shift = Math.max(-65, Math.min(65, -rect.top * .075)) * scale;
@@ -63,7 +66,7 @@
   window.addEventListener('resize', () => {
     if (window.innerWidth !== lastViewportWidth) {
       lastViewportWidth = window.innerWidth;
-      if (menu && menu.open && window.innerWidth > 1020) menu.open = false;
+      if (menu && menu.open && window.innerWidth > 1220) menu.open = false;
     }
     syncHeader();
   }, {passive: true});
@@ -92,7 +95,7 @@
   const animations = new Set();
   const metricFrames = new Set();
   const finishMotion = () => {
-    if (!reduce.matches) { schedule(); return; }
+    if (!motionOff()) { schedule(); return; }
     animations.forEach(animation => animation.cancel());
     animations.clear();
     metricFrames.forEach(id => cancelAnimationFrame(id));
@@ -102,7 +105,7 @@
   };
   if (reduce.addEventListener) reduce.addEventListener('change', finishMotion);
   function countOnce(el) {
-    if (reduce.matches) return;
+    if (motionOff()) return;
     const display = el.querySelector('.figure-display');
     const final = figures.get(el);
     const target = Number(el.dataset.count);
@@ -110,7 +113,7 @@
     let token;
     const tick = time => {
       metricFrames.delete(token);
-      if (reduce.matches) { display.textContent = final; return; }
+      if (motionOff()) { display.textContent = final; return; }
       if (start === undefined) start = time;
       const progress = Math.min(1, (time - start) / 650);
       const n = Math.round(target * (1 - Math.pow(1 - progress, 3)));
@@ -128,7 +131,7 @@
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         observer.unobserve(entry.target);
-        if (reduce.matches) continue;
+        if (motionOff()) continue;
         if (entry.target.hasAttribute('data-count')) countOnce(entry.target);
         else if (entry.target.animate) {
           // Starts from visible content, never hides it pending JavaScript.
@@ -141,7 +144,7 @@
         }
       }
     }, {threshold: .10, rootMargin: '0px 0px -24px 0px'});
-    document.querySelectorAll('.section, #playbook-feature, .cta').forEach(el => observer.observe(el));
+    document.querySelectorAll('.section, #playbook-feature, .cta, .featured-projects .project, .career-timeline > .experience').forEach(el => observer.observe(el));
     metrics.forEach(el => observer.observe(el));
   }
   const copy = document.querySelector('.copy-email');
@@ -166,6 +169,74 @@
         status.textContent = 'Email selected. Copy it using your browser.';
       }
     });
+  }
+  // A decorative sculpture drifts gently without intercepting scrolling.
+  // Stop when off-screen, hidden, paused or reduced motion is requested.
+  const scene = document.querySelector('.art-frame');
+  const sculpture = document.querySelector('.network-sculpture');
+  const orbit = document.querySelector('.orbit-outer');
+  let artFrame = 0, visible = true, origin = 0;
+  let px = 0, py = 0, mx = 0, my = 0;
+  const resetArt = () => {
+    if (artFrame) cancelAnimationFrame(artFrame);
+    artFrame = 0;
+    origin = 0;
+    mx = my = px = py = 0;
+    if (sculpture) sculpture.style.transform = '';
+    if (orbit) orbit.style.transform = '';
+  };
+  const artTick = now => {
+    artFrame = 0;
+    if (motionOff() || !visible || document.hidden) { resetArt(); return; }
+    if (!origin) origin = now;
+    const t = (now - origin) / 1000;
+    const strength = window.innerWidth <= 700 ? .32 : 1;
+    mx += (px - mx) * .035;
+    my += (py - my) * .035;
+    const x = (Math.sin(t * .29) * 7 + mx * 8) * strength;
+    const y = (Math.sin(t * .47) * 7 + my * 6) * strength;
+    const angle = Math.sin(t * .23) * 4 * strength;
+    sculpture.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) rotate(' + angle.toFixed(2) + 'deg)';
+    if (orbit) orbit.style.transform = 'scale(' + (1 + Math.sin(t * .38) * .025 * strength).toFixed(4) + ')';
+    artFrame = requestAnimationFrame(artTick);
+  };
+  const syncArt = () => {
+    if (!scene || !sculpture) return;
+    if (motionOff() || !visible || document.hidden) resetArt();
+    else if (!artFrame) artFrame = requestAnimationFrame(artTick);
+  };
+  if (scene && sculpture) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting;
+        syncArt();
+      }).observe(scene);
+    }
+    scene.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch' || motionOff()) return;
+      const rect = scene.getBoundingClientRect();
+      px = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
+      py = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
+    }, {passive:true});
+    scene.addEventListener('pointerleave', () => { px = py = 0; });
+    document.addEventListener('visibilitychange', syncArt);
+    if (motionButton) {
+      const updateControl = () => {
+        document.documentElement.classList.toggle('motion-paused', paused);
+        motionButton.hidden = reduce.matches;
+        motionButton.setAttribute('aria-pressed', String(paused));
+        motionButton.textContent = paused ? 'Resume motion' : 'Pause motion';
+      };
+      motionButton.addEventListener('click', () => {
+        paused = !paused;
+        updateControl();
+        finishMotion();
+        syncArt();
+      });
+      if (reduce.addEventListener) reduce.addEventListener('change', () => { updateControl(); syncArt(); });
+      updateControl();
+    }
+    syncArt();
   }
   syncHeader();
 })();
