@@ -22,7 +22,7 @@ console.log('PASS: each project has a unique direct case-study link.');
 
 const images=[...h.matchAll(/class="project-shot" src="assets\/([^"]+)-detail\.webp"/g)].map(x=>x[1]);
 a.equal(images.length,8);a.equal(new Set(images).size,8);a.deepEqual([...images].sort(),[...links].sort());
-a.ok(h.includes('href="assets/portfolio.css?v=20261227-ux"'));a.ok(h.includes('property="og:image"'));
+a.ok(h.includes('href="assets/portfolio.css?v=20270102-cinematic"'));a.ok(h.includes('property="og:image"'));
 console.log('PASS: eight individual cropped screenshot references, external CSS, social metadata and visual system');
 
 // The redesign must preserve the project URLs and keyboard/no-JS navigation contracts.
@@ -32,3 +32,9 @@ a.ok(h.includes('href="#main"')); a.ok(h.includes('I lead support teams and buil
 a.ok(h.indexOf('id="projects"')<h.indexOf('id="playbook-feature"')&&h.indexOf('id="playbook-feature"')<h.indexOf('id="more-projects"'));
 a.ok(h.includes('<details class="earlier-experience">')); a.ok(h.includes('role="status"'));
 console.log('PASS: new hero, playbook order, preserved skip link, genuine crop assets, contact and native disclosure.');
+
+a.ok(h.includes('id="applied-ai"'));
+a.ok(h.indexOf('id="stories"')<h.indexOf('id="applied-ai"')&&h.indexOf('id="applied-ai"')<h.indexOf('id="projects"'));
+a.ok(h.includes('class="motion-control"'));
+a.ok(f.statSync(p.join(__dirname,'assets','cinematic-network.svg')).size>1000);
+console.log('PASS: independent applied-AI section precedes prototypes, new sculpture and motion control present.');
