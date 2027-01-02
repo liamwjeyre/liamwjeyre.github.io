@@ -22,7 +22,7 @@ console.log('PASS: each project has a unique direct case-study link.');
 
 const images=[...h.matchAll(/class="project-shot" src="assets\/([^"]+)-detail\.webp"/g)].map(x=>x[1]);
 a.equal(images.length,8);a.equal(new Set(images).size,8);a.deepEqual([...images].sort(),[...links].sort());
-a.ok(h.includes('href="assets/portfolio.css?v=20270102-motion-v2"'));a.ok(h.includes('property="og:image"'));
+a.ok(h.includes('href="assets/portfolio.css?v=20270102-safari-motion-v3"'));a.ok(h.includes('property="og:image"'));
 console.log('PASS: eight individual cropped screenshot references, external CSS, social metadata and visual system');
 
 // The redesign must preserve the project URLs and keyboard/no-JS navigation contracts.
@@ -40,4 +40,12 @@ a.ok(f.statSync(p.join(__dirname,'assets','cinematic-network.svg')).size>1000);
 console.log('PASS: independent applied-AI section precedes prototypes, new sculpture and motion control present.');
 
 a.ok(h.includes('class="motion-pref-note"'));
-a.ok(h.includes('assets/portfolio.js?v=20270102-motion-v2'));
+a.ok(h.includes('assets/portfolio.js?v=20270102-safari-motion-v3'));
+
+const css=f.readFileSync(p.join(__dirname,'assets','portfolio.css'),'utf8');
+const svg=f.readFileSync(p.join(__dirname,'assets','cinematic-network-motion.svg'),'utf8');
+a.ok(css.includes('@keyframes portfolio-float'));
+a.ok(css.includes('@keyframes portfolio-orbit'));
+a.ok(svg.includes('<animateTransform'));
+a.ok(h.includes('data-animated-src="assets/cinematic-network-motion.svg"'));
+console.log('PASS: independent native CSS and SVG motion, static fallback, versioned assets.');
