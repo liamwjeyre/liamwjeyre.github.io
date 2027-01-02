@@ -431,3 +431,35 @@ html.motion-paused { scroll-behavior:auto; }
   .motion-pref-note { display:block; }
   .orbit-outer::after { box-shadow:none; }
 }
+
+/* Safari-friendly native animations. The SVG also carries its own independent
+   motion. A static image is restored when the user pauses or requests reduced
+   motion. Without JavaScript the CSS motion runs for less than five seconds. */
+@keyframes portfolio-float {
+  0%, 100% { transform:translate3d(0,0,0) rotate(-8deg) scale(1); }
+  25% { transform:translate3d(0,-22px,0) rotate(15deg) scale(.96); }
+  50% { transform:translate3d(0,2px,0) rotate(20deg) scale(1.025); }
+  75% { transform:translate3d(0,14px,0) rotate(-15deg) scale(.98); }
+}
+@keyframes portfolio-orbit {
+  from { transform:rotate(0deg); }
+  to { transform:rotate(360deg); }
+}
+.art-frame .network-sculpture {
+  animation:portfolio-float 4.6s ease-in-out 1;
+  transform-origin:center;
+}
+.art-frame .orbit-outer {
+  animation:portfolio-orbit 4.6s linear 1;
+}
+.motion-ready .art-frame .network-sculpture,
+.motion-ready .art-frame .orbit-outer { animation-iteration-count:infinite; }
+@media (max-width:700px) {
+  .hero-art { width:min(278px,78%); }
+  .art-frame .network-sculpture { animation-duration:4.2s; }
+  .art-frame .orbit-outer { animation-duration:4.2s; }
+  .orbit-outer::after { width:11px; height:11px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .art-frame .network-sculpture, .art-frame .orbit-outer { animation:none !important; transform:none !important; }
+}
