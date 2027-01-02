@@ -414,3 +414,20 @@ h3 { letter-spacing:-.033em; }
 html.motion-paused { scroll-behavior:auto; }
 .motion-paused *, .motion-paused *::before, .motion-paused *::after { animation:none !important; transition:none !important; }
 .motion-paused .project-shot { transform:none !important; }
+
+/* Visible kinetic motion. The orbit marker makes movement obvious at small sizes.
+   The sculpture remains a local vector, animated using transforms only. */
+.orbit-outer { border-color:#76dec45c; }
+.orbit-outer::after {
+  content:""; position:absolute; width:9px; height:9px; border-radius:50%;
+  top:0; left:50%; transform:translate(-50%,-50%);
+  background:#85eed2; box-shadow:0 0 14px #85eed2b0;
+}
+.motion-pref-note { display:none; color:var(--muted); font-size:14px; text-align:center; margin:4px 0 0; }
+@media (max-width:700px) {
+  .hero-art { width:min(278px,78%); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .motion-pref-note { display:block; }
+  .orbit-outer::after { box-shadow:none; }
+}
