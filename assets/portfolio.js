@@ -170,7 +170,7 @@
       }
     });
   }
-  // A decorative sculpture drifts gently without intercepting scrolling.
+  // A decorative sculpture floats and tilts visibly without intercepting scrolling.
   // Stop when off-screen, hidden, paused or reduced motion is requested.
   const scene = document.querySelector('.art-frame');
   const sculpture = document.querySelector('.network-sculpture');
@@ -190,14 +190,19 @@
     if (motionOff() || !visible || document.hidden) { resetArt(); return; }
     if (!origin) origin = now;
     const t = (now - origin) / 1000;
-    const strength = window.innerWidth <= 700 ? .32 : 1;
+    const strength = window.innerWidth <= 700 ? .75 : 1;
     mx += (px - mx) * .035;
     my += (py - my) * .035;
-    const x = (Math.sin(t * .29) * 7 + mx * 8) * strength;
-    const y = (Math.sin(t * .47) * 7 + my * 6) * strength;
-    const angle = Math.sin(t * .23) * 4 * strength;
-    sculpture.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) rotate(' + angle.toFixed(2) + 'deg)';
-    if (orbit) orbit.style.transform = 'scale(' + (1 + Math.sin(t * .38) * .025 * strength).toFixed(4) + ')';
+    // The original drift was too small to notice on phones. Give the
+    // sculpture a recognisable three-axis sway and the orbit a moving node.
+    const x = (Math.sin(t * .85) * 15 + mx * 9) * strength;
+    const y = (Math.sin(t * 1.12) * 23 + my * 8) * strength;
+    const pitch = (Math.sin(t * .90) * 15 - my * 5) * strength;
+    const yaw = (Math.sin(t * .78) * 34 + mx * 9) * strength;
+    const roll = Math.sin(t * .95) * 19 * strength;
+    const size = 1 + Math.sin(t * 1.05) * .045 * strength;
+    sculpture.style.transform = 'perspective(850px) translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) rotateX(' + pitch.toFixed(2) + 'deg) rotateY(' + yaw.toFixed(2) + 'deg) rotateZ(' + roll.toFixed(2) + 'deg) scale(' + size.toFixed(4) + ')';
+    if (orbit) orbit.style.transform = 'rotate(' + ((t * 29) % 360).toFixed(2) + 'deg) scale(' + (1 + Math.sin(t * .74) * .045 * strength).toFixed(4) + ')';
     artFrame = requestAnimationFrame(artTick);
   };
   const syncArt = () => {
