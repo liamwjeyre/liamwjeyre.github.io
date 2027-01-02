@@ -41,9 +41,16 @@ async function run(width, reduced) {
   flush(); assert.equal(links[0].attrs['aria-current'],'location');
   assert.equal(motion.hidden,reduced);
   if (!reduced) {
+    const first = sculpture.style.transform;
     flush(1000); assert.match(sculpture.style.transform,/translate3d/);
+    assert.notEqual(sculpture.style.transform, first);
+    const yaw = Number(sculpture.style.transform.match(/rotateY\(([-.0-9]+)deg\)/)[1]);
+    const roll = Number(sculpture.style.transform.match(/rotateZ\(([-.0-9]+)deg\)/)[1]);
+    assert.ok(Math.abs(yaw) > 15, 'Tilt is clearly visible, including at phone widths');
+    assert.ok(Math.abs(roll) > 10, 'Roll is clearly visible, including at phone widths');
+    assert.match(orbit.style.transform,/rotate\(29\.00deg\)/);
     await motion.emit('click'); flush();
-    assert.equal(sculpture.style.transform,''); assert.equal(motion.attrs['aria-pressed'],'true');
+    assert.equal(sculpture.style.transform,''); assert.equal(orbit.style.transform,''); assert.equal(motion.attrs['aria-pressed'],'true');
     assert.equal(motion.textContent,'Resume motion');
     await motion.emit('click'); flush(); assert.match(sculpture.style.transform,/translate3d/);
     const visibility=observers.find(o=>o.seen.includes(scene));
