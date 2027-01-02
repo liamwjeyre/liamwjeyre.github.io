@@ -170,78 +170,41 @@
       }
     });
   }
-  // A decorative sculpture floats and tilts visibly without intercepting scrolling.
-  // Stop when off-screen, hidden, paused or reduced motion is requested.
+  // The hero now runs in the CSS compositor and in the animated SVG itself.
+  // Do not gate its motion on IntersectionObserver or requestAnimationFrame:
+  // mobile Safari may suspend those callbacks while scrolling or restoring a tab.
   const scene = document.querySelector('.art-frame');
   const sculpture = document.querySelector('.network-sculpture');
-  const orbit = document.querySelector('.orbit-outer');
-  let artFrame = 0, visible = true, origin = 0;
-  let px = 0, py = 0, mx = 0, my = 0;
-  const resetArt = () => {
-    if (artFrame) cancelAnimationFrame(artFrame);
-    artFrame = 0;
-    origin = 0;
-    mx = my = px = py = 0;
-    if (sculpture) sculpture.style.transform = '';
-    if (orbit) orbit.style.transform = '';
-  };
-  const artTick = now => {
-    artFrame = 0;
-    if (motionOff() || !visible || document.hidden) { resetArt(); return; }
-    if (!origin) origin = now;
-    const t = (now - origin) / 1000;
-    const strength = window.innerWidth <= 700 ? .75 : 1;
-    mx += (px - mx) * .035;
-    my += (py - my) * .035;
-    // The original drift was too small to notice on phones. Give the
-    // sculpture a recognisable three-axis sway and the orbit a moving node.
-    const x = (Math.sin(t * .85) * 15 + mx * 9) * strength;
-    const y = (Math.sin(t * 1.12) * 23 + my * 8) * strength;
-    const pitch = (Math.sin(t * .90) * 15 - my * 5) * strength;
-    const yaw = (Math.sin(t * .78) * 34 + mx * 9) * strength;
-    const roll = Math.sin(t * .95) * 19 * strength;
-    const size = 1 + Math.sin(t * 1.05) * .045 * strength;
-    sculpture.style.transform = 'perspective(850px) translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) rotateX(' + pitch.toFixed(2) + 'deg) rotateY(' + yaw.toFixed(2) + 'deg) rotateZ(' + roll.toFixed(2) + 'deg) scale(' + size.toFixed(4) + ')';
-    if (orbit) orbit.style.transform = 'rotate(' + ((t * 29) % 360).toFixed(2) + 'deg) scale(' + (1 + Math.sin(t * .74) * .045 * strength).toFixed(4) + ')';
-    artFrame = requestAnimationFrame(artTick);
-  };
-  const syncArt = () => {
-    if (!scene || !sculpture) return;
-    if (motionOff() || !visible || document.hidden) resetArt();
-    else if (!artFrame) artFrame = requestAnimationFrame(artTick);
-  };
-  if (scene && sculpture) {
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => {
-        visible = entries[0].isIntersecting;
-        syncArt();
-      }).observe(scene);
-    }
-    scene.addEventListener('pointermove', event => {
-      if (event.pointerType === 'touch' || motionOff()) return;
-      const rect = scene.getBoundingClientRect();
-      px = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
-      py = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
-    }, {passive:true});
-    scene.addEventListener('pointerleave', () => { px = py = 0; });
-    document.addEventListener('visibilitychange', syncArt);
-    if (motionButton) {
-      const updateControl = () => {
-        document.documentElement.classList.toggle('motion-paused', paused);
-        motionButton.hidden = reduce.matches;
-        motionButton.setAttribute('aria-pressed', String(paused));
-        motionButton.textContent = paused ? 'Resume motion' : 'Pause motion';
-      };
-      motionButton.addEventListener('click', () => {
-        paused = !paused;
-        updateControl();
-        finishMotion();
-        syncArt();
-      });
-      if (reduce.addEventListener) reduce.addEventListener('change', () => { updateControl(); syncArt(); });
+  if (motionButton && sculpture) {
+    const updateControl = () => {
+      const off = motionOff();
+      document.documentElement.classList.toggle('motion-ready', true);
+      document.documentElement.classList.toggle('motion-paused', paused);
+      motionButton.hidden = reduce.matches;
+      motionButton.setAttribute('aria-pressed', String(paused));
+      motionButton.textContent = paused ? 'Resume animation' : 'Pause animation';
+      const source = sculpture.getAttribute(off ? 'data-static-src' : 'data-animated-src');
+      if (source && sculpture.getAttribute('src') !== source) sculpture.setAttribute('src', source);
+      if (off && scene) scene.style.transform = '';
+    };
+    motionButton.addEventListener('click', () => {
+      paused = !paused;
       updateControl();
+      finishMotion();
+    });
+    if (reduce.addEventListener) reduce.addEventListener('change', updateControl);
+    // Retain a modest pointer response without a continuous JS loop.
+    if (scene) {
+      scene.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch' || motionOff()) return;
+        const rect = scene.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
+        const y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
+        scene.style.transform = 'translate3d(' + (x * 7).toFixed(1) + 'px,' + (y * 5).toFixed(1) + 'px,0)';
+      }, {passive:true});
+      scene.addEventListener('pointerleave', () => { scene.style.transform = ''; });
     }
-    syncArt();
+    updateControl();
   }
   syncHeader();
 })();
